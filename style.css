@@ -1,0 +1,573 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #2563eb;
+    --primary-dark: #174b91;
+    --dark: #101828;
+    --muted: #8491a5;
+    --border: #e8edf4;
+    --bg: #f4f7fb;
+    --success: #16a36a;
+    --danger: #dc3545;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    -webkit-font-smoothing: antialiased;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #93b4ff;
+    outline-offset: 3px;
+}
+
+.app {
+    max-width: 850px;
+    margin: auto;
+    min-height: 100vh;
+    background: #fff;
+    box-shadow: 0 0 40px #102b5508;
+}
+
+/* HEADER */
+
+.topbar {
+    height: 76px;
+    padding: 0 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    background: #eaf1ff;
+    color: var(--primary);
+    border-radius: 12px;
+    font-size: 17px;
+}
+
+.brand h2 {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.brand h2 span {
+    color: var(--primary);
+}
+
+.brand small {
+    display: block;
+    font-size: 9px;
+    color: var(--muted);
+    margin-top: 4px;
+    letter-spacing: 1px;
+}
+
+.version {
+    background: #f0f4fa;
+    color: #64748b;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* MAIN */
+
+main {
+    padding: 30px;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.tag {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--primary);
+}
+
+.welcome h1 {
+    font-size: 29px;
+    margin: 12px 0 8px;
+    letter-spacing: -1px;
+    line-height: 1.3;
+}
+
+.welcome h1 span {
+    color: var(--primary);
+}
+
+.welcome p,
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* DEVICE CARD */
+
+.device-card {
+    background: linear-gradient(130deg, #102b55, #174b91);
+    color: white;
+    padding: 25px;
+    border-radius: 18px;
+    margin-bottom: 32px;
+    box-shadow: 0 12px 30px #174b911c;
+}
+
+.device-header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.device-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: #ffffff20;
+    border-radius: 13px;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.device-header h3 {
+    font-size: 16px;
+}
+
+.device-header p {
+    font-size: 11px;
+    color: #c1d4ef;
+    margin-top: 5px;
+}
+
+.status {
+    margin-left: auto;
+    font-size: 9px;
+    padding: 7px 9px;
+    border-radius: 20px;
+    background: #ffffff20;
+    white-space: nowrap;
+    font-weight: 700;
+}
+
+.status.online {
+    background: #16a36a30;
+    color: #8ef0bd;
+}
+
+.status.offline {
+    background: #dc354530;
+    color: #ffaaaa;
+}
+
+.info {
+    margin-top: 25px;
+}
+
+.info label {
+    font-size: 11px;
+    color: #c1d4ef;
+}
+
+.firmware {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 9px;
+    padding: 12px;
+    border-radius: 9px;
+    background: #ffffff13;
+    font-size: 11px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.firmware button {
+    flex-shrink: 0;
+    background: transparent;
+    color: white;
+    border: 0;
+    cursor: pointer;
+    padding: 5px;
+    font-size: 15px;
+}
+
+.firmware button:hover {
+    color: #a9caff;
+}
+
+/* BUTTONS */
+
+.device-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-primary,
+.btn-secondary {
+    padding: 12px 15px;
+    border: 0;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px #2563eb30;
+}
+
+.btn-secondary {
+    background: #ffffff20;
+    color: white;
+    border: 1px solid #ffffff30;
+}
+
+.btn-secondary:hover {
+    background: #ffffff30;
+    transform: translateY(-2px);
+}
+
+.full {
+    width: 100%;
+}
+
+/* SECTION */
+
+.section {
+    margin-bottom: 32px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.section-heading h2 {
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.section-heading > i {
+    color: var(--primary);
+    font-size: 19px;
+}
+
+/* DEVICE INFORMATION */
+
+.data-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 5px 17px;
+    margin-bottom: 13px;
+    background: #fff;
+}
+
+.data-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 11px;
+}
+
+.data-row:last-child {
+    border: 0;
+}
+
+.data-row span {
+    color: var(--muted);
+    flex-shrink: 0;
+}
+
+.data-row strong {
+    text-align: right;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.note {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 10px;
+    line-height: 1.7;
+}
+
+/* ACTIVATION STEPS */
+
+.steps {
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 5px 17px;
+    background: #fff;
+}
+
+.step {
+    display: flex;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.step:last-child {
+    border: 0;
+}
+
+.number {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: #edf3ff;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.step-content {
+    min-width: 0;
+    flex: 1;
+}
+
+.step-content h3 {
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.step-content p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+.step-content button {
+    background: none;
+    border: 0;
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 0;
+}
+
+.step-content button:hover {
+    color: #174b91;
+    transform: translateX(3px);
+}
+
+/* EXTERNAL REFERENCE */
+
+.external {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border: 1px solid var(--border);
+    padding: 18px;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.external-icon {
+    width: 43px;
+    height: 43px;
+    background: #edf3ff;
+    color: var(--primary);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.external h3 {
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.external p {
+    color: var(--muted);
+    font-size: 10px;
+    margin-bottom: 9px;
+    line-height: 1.6;
+}
+
+.external a {
+    text-decoration: none;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.external a:hover {
+    text-decoration: underline;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 22px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 10px;
+}
+
+footer small {
+    display: block;
+    margin-top: 5px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 600px) {
+
+    .app {
+        width: 100%;
+    }
+
+    main {
+        padding: 20px 16px;
+    }
+
+    .topbar {
+        height: 68px;
+        padding: 0 17px;
+    }
+
+    .brand-icon {
+        width: 39px;
+        height: 39px;
+    }
+
+    .brand h2 {
+        font-size: 14px;
+    }
+
+    .welcome h1 {
+        font-size: 24px;
+    }
+
+    .welcome p {
+        font-size: 12px;
+    }
+
+    .device-card {
+        padding: 19px;
+    }
+
+    .device-header {
+        gap: 10px;
+    }
+
+    .device-header h3 {
+        font-size: 14px;
+    }
+
+    .status {
+        font-size: 8px;
+        padding: 6px 7px;
+    }
+
+    .device-actions {
+        flex-direction: column;
+    }
+
+    .device-actions button {
+        width: 100%;
+    }
+
+    .firmware {
+        font-size: 9px;
+    }
+
+    .data-row {
+        font-size: 10px;
+    }
+
+    .step {
+        gap: 12px;
+    }
+
+    .external {
+        align-items: flex-start;
+    }
+}
+
+@media(max-width: 360px) {
+
+    .version {
+        font-size: 9px;
+        padding: 6px 8px;
+    }
+
+    .device-header {
+        flex-wrap: wrap;
+    }
+
+    .status {
+        margin-left: auto;
+    }
+
+    .welcome h1 {
+        font-size: 21px;
+    }
+}
