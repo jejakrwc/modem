@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,359 +12,445 @@
     <link rel="stylesheet" href="style.css">
 
     <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body>
 
-<div class="app">
+    <!-- POPUP INFORMASI -->
+    <div class="popup-overlay" id="infoPopup">
 
-    <!-- HEADER -->
-    <header class="topbar">
-        <div class="brand">
-            <div class="brand-icon">
-                <i class="fas fa-wifi"></i>
+        <div class="popup-box">
+
+            <div class="popup-icon">
+                <i class="fas fa-circle-info"></i>
             </div>
 
-            <div>
-                <h2>RABBIT <span>TOOLS</span></h2>
-                <small>MODEM MANAGEMENT SYSTEM</small>
-            </div>
-        </div>
+            <h2>INFORMASI & PERHATIAN</h2>
 
-        <span class="version">V1.0</span>
-    </header>
+            <div class="popup-content">
 
-
-    <main>
-
-        <!-- WELCOME -->
-        <section class="welcome">
-            <span class="tag">MODEM UTILITIES</span>
-
-            <h1>Rabbit XR <span>Control Panel</span></h1>
-
-            <p>
-                Tools pemeriksaan dan pengelolaan perangkat modem Rabbit XR.
-            </p>
-        </section>
-
-
-        <!-- DEVICE CARD -->
-        <section class="device-card">
-
-            <div class="device-header">
-
-                <div class="device-icon">
-                    <i class="fas fa-router"></i>
-                </div>
-
-                <div>
-                    <h3>Rabbit XR</h3>
-                    <p>Firmware Information</p>
-                </div>
-
-                <span class="status" id="connectionStatus">
-                    BELUM DICEK
-                </span>
-
-            </div>
-
-
-            <div class="info">
-
-                <label>Firmware Version</label>
-
-                <div class="firmware">
-
-                    <span id="firmware">
-                        AP100LSW1.0_BC_RABIT_SL_V01.01.02P42U28_02
-                    </span>
-
-                    <button onclick="copyFirmware()" title="Salin firmware">
-                        <i class="far fa-copy"></i>
-                    </button>
-
-                </div>
-
-            </div>
-
-
-            <div class="device-actions">
-
-                <button class="btn-primary" onclick="openModem()">
-                    <i class="fas fa-external-link-alt"></i>
-                    Buka Admin Modem
-                </button>
-
-                <button class="btn-secondary" onclick="checkConnection()">
-                    <i class="fas fa-sync-alt"></i>
-                    Cek Koneksi
-                </button>
-
-            </div>
-
-        </section>
-
-
-        <!-- DEVICE INFORMATION -->
-        <section class="section">
-
-            <div class="section-heading">
-
-                <div>
-                    <h2>Device Information</h2>
-                    <p>Informasi perangkat modem</p>
-                </div>
-
-                <i class="fas fa-microchip"></i>
-
-            </div>
-
-
-            <div class="data-card">
-
-                <div class="data-row">
-                    <span>IP Address</span>
-                    <strong>192.168.100.1</strong>
-                </div>
-
-                <div class="data-row">
-                    <span>Device</span>
-                    <strong>Rabbit XR</strong>
-                </div>
-
-                <div class="data-row">
-                    <span>IMEI</span>
-                    <strong id="imei">Belum dibaca</strong>
-                </div>
-
-                <div class="data-row">
-                    <span>Firmware</span>
-                    <strong>V01.01.02P42U28</strong>
-                </div>
-
-            </div>
-
-
-            <button class="btn-primary full" onclick="readModemInfo()">
-                <i class="fas fa-search"></i>
-                Baca Informasi Modem
-            </button>
-
-            <p class="note" id="readStatus">
-                Informasi modem akan ditampilkan jika API perangkat mendukung pembacaan.
-            </p>
-
-        </section>
-
-
-        <!-- ACTIVATION GUIDE -->
-        <section class="section">
-
-            <div class="section-heading">
-
-                <div>
-                    <h2>Activation Guide</h2>
-                    <p>Panduan akses modem</p>
-                </div>
-
-                <i class="fas fa-list-check"></i>
-
-            </div>
-
-
-            <div class="steps">
-
-
-                <!-- STEP 01 -->
-                <div class="step">
-
-                    <div class="number">01</div>
-
-                    <div class="step-content">
-
-                        <h3>Login Modem</h3>
-
-                        <p>
-                            Buka halaman administrasi Rabbit XR.
-                        </p>
-
-                        <button onclick="openStep(1)">
-                            Buka Halaman
-                            <i class="fas fa-arrow-up-right-from-square"></i>
-                        </button>
-
-                    </div>
-
-                </div>
-
-
-                <!-- STEP 02 -->
-                <div class="step">
-
-                    <div class="number">02</div>
-
-                    <div class="step-content">
-
-                        <h3>Goform Process</h3>
-
-                        <p>
-                            Akses endpoint pemeriksaan kartu.
-                        </p>
-
-                        <button onclick="openStep(2)">
-                            Buka Endpoint
-                            <i class="fas fa-arrow-up-right-from-square"></i>
-                        </button>
-
-                    </div>
-
-                </div>
-
-
-                <!-- STEP 03 -->
-                <div class="step">
-
-                    <div class="number">03</div>
-
-                    <div class="step-content">
-
-                        <h3>Device Information</h3>
-
-                        <p>
-                            Periksa konfigurasi perangkat.
-                        </p>
-
-                        <button onclick="openStep(3)">
-                            Buka Endpoint
-                            <i class="fas fa-arrow-up-right-from-square"></i>
-                        </button>
-
-                    </div>
-
-                </div>
-
-
-                <!-- STEP 04 -->
-                <div class="step">
-
-                    <div class="number">04</div>
-
-                    <div class="step-content">
-
-                        <h3>Network Information</h3>
-
-                        <p>
-                            Periksa konfigurasi jaringan.
-                        </p>
-
-                        <button onclick="openStep(4)">
-                            Buka Endpoint
-                            <i class="fas fa-arrow-up-right-from-square"></i>
-                        </button>
-
-                    </div>
-
-                </div>
-
-
-                <!-- STEP 05 -->
-                <div class="step">
-
-                    <div class="number">05</div>
-
-                    <div class="step-content">
-
-                        <h3>Reboot Device</h3>
-
-                        <p>
-                            Restart modem setelah pemeriksaan.
-                        </p>
-
-                        <button onclick="openStep(5)">
-                            Reboot Modem
-                            <i class="fas fa-power-off"></i>
-                        </button>
-
-                    </div>
-
-                </div>
-
-
-                <!-- STEP 06 -->
-                <div class="step">
-
-                    <div class="number">06</div>
-
-                    <div class="step-content">
-
-                        <h3>Device Identity</h3>
-
-                        <p>
-                            Periksa informasi identitas perangkat melalui halaman administrasi.
-                        </p>
-
-                        <button onclick="openStep(6)">
-                            Buka Admin
-                            <i class="fas fa-arrow-up-right-from-square"></i>
-                        </button>
-
-                    </div>
-
-                </div>
-
-
-            </div>
-
-        </section>
-
-
-        <!-- EXTERNAL REFERENCE -->
-        <section class="section external">
-
-            <div class="external-icon">
-                <i class="fas fa-globe"></i>
-            </div>
-
-            <div>
-
-                <h3>External Reference</h3>
-
-                <p>
-                    Halaman referensi pengelolaan perangkat.
+                <p class="popup-success">
+                    <i class="fas fa-check-circle"></i>
+                    Baru dites dan berhasil di FW:
                 </p>
 
-                <a href="https://cwithw.github.io/zxic_suanhao/gaichuan.html"
-                   target="_blank"
-                   rel="noopener noreferrer">
+                <div class="popup-firmware">
+                    AP100LSW1.0_BC_RABIT_SL_V01.01.02P42U28_02
+                </div>
 
-                    Buka Website Referensi
+                <p class="popup-device">
+                    Modem <strong>RABBIT XR CPE</strong>
+                </p>
 
-                    <i class="fas fa-arrow-up-right-from-square"></i>
+                <div class="popup-warning">
 
-                </a>
+                    <h3>
+                        <i class="fas fa-triangle-exclamation"></i>
+                        PERHATIAN
+                    </h3>
+
+                    <ul>
+                        <li>
+                            Segala kerusakan, kegagalan, maupun keberhasilan
+                            merupakan tanggung jawab masing-masing pengguna.
+                        </li>
+                    </ul>
+
+                </div>
 
             </div>
 
-        </section>
+            <button class="popup-button" onclick="closePopup()">
+                SAYA MENGERTI
+                <i class="fas fa-arrow-right"></i>
+            </button>
 
-    </main>
+        </div>
 
+    </div>
 
-    <!-- FOOTER -->
-    <footer>
+<!-- POPUP DEVICE IDENTITY -->
+<div class="popup-overlay" id="identityPopup" style="display: none;">
 
-        <p>RABBIT TOOLS &copy; 2026</p>
+    <div class="popup-box">
 
-        <small>Modem Management Utility</small>
+        <div class="popup-icon">
+            <i class="fas fa-id-card"></i>
+        </div>
 
-    </footer>
+        <h2>DEVICE IDENTITY</h2>
+
+        <div class="popup-content">
+
+            <div class="identity-field">
+                <label for="targetIP">IP Address Tujuan</label>
+                <input
+                    type="text"
+                    id="targetIP"
+                    placeholder="Contoh: 192.168.100.1"
+                    value="192.168.100.1"
+                >
+            </div>
+
+            <div class="identity-field">
+                <label for="deviceNumber">Nomor Perangkat</label>
+                <input
+                    type="text"
+                    id="deviceNumber"
+                    placeholder="Masukkan nomor perangkat"
+                    inputmode="numeric"
+                    maxlength="20"
+                >
+            </div>
+
+            <p id="identityError" class="identity-error"></p>
+
+        </div>
+
+        <button class="popup-button" onclick="confirmIdentity()">
+            OKE
+            <i class="fas fa-arrow-right"></i>
+        </button>
+
+        <button class="identity-cancel" onclick="closeIdentityPopup()">
+            BATAL
+        </button>
+
+    </div>
 
 </div>
+    <!-- MAIN APP -->
+    <div class="app">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    <i class="fas fa-wifi"></i>
+                </div>
+
+                <div>
+                    <h2>RABBIT <span>TOOLS</span></h2>
+                    <small>MODEM MANAGEMENT SYSTEM</small>
+                </div>
+
+            </div>
+
+            <span class="version">V1.0</span>
+
+        </header>
 
 
-<script src="script.js"></script>
+        <main>
+
+            <!-- WELCOME -->
+            <section class="welcome">
+
+                <span class="tag">MODEM UTILITIES</span>
+                <p>
+                    Tools pemeriksaan dan pengelolaan perangkat modem Rabbit XR.
+                </p>
+
+            </section>
+
+
+            <!-- DEVICE CARD -->
+            <section class="device-card">
+
+                <div class="device-header">
+
+                    <div class="device-icon">
+                        <i class="fas fa-router"></i>
+                    </div>
+
+                    <div>
+                        <h3>Rabbit XR</h3>
+                        <p>Firmware Information</p>
+                    </div>
+
+                    <span class="status" id="connectionStatus">
+                        BELUM DICEK
+                    </span>
+
+                </div>
+
+
+                <!-- FIRMWARE -->
+                <div class="info">
+
+                    <label>Firmware Version</label>
+
+                    <div class="firmware">
+
+                        <span id="firmware">
+                            AP100LSW1.0_BC_RABIT_SL_V01.01.02P42U28_02
+                        </span>
+
+                        <button onclick="copyFirmware()" title="Salin firmware">
+                            <i class="far fa-copy"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+            </section>
+
+
+            <!-- ACTIVATION GUIDE -->
+            <section class="section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Panduan Aktivasi</h2>
+                        <p>Panduan akses modem</p>
+                    </div>
+
+                    <i class="fas fa-list-check"></i>
+
+                </div>
+
+
+                <!-- GUIDE GRID -->
+                <div class="guide-grid">
+
+
+                    <!-- CARD 1 -->
+                    <div class="guide-card">
+
+                        <div class="guide-card-header">
+
+                            <div class="guide-card-icon">
+                                <i class="fas fa-sliders"></i>
+                            </div>
+
+                            <div>
+                                <h3>Informasi Perangkat</h3>
+                                <p>Login & pemeriksaan perangkat</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="steps">
+
+                            <!-- STEP 01 -->
+                            <div class="step">
+
+                                <div class="number">01</div>
+
+                                <div class="step-content">
+
+                                    <h3>Login Modem</h3>
+
+                                    <p>
+                                        Buka halaman administrasi Rabbit XR.
+                                    </p>
+
+                                    <button onclick="openStep(1)">
+                                        Buka Halaman
+                                        <i class="fas fa-arrow-up-right-from-square"></i>
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- STEP 02 -->
+                            <div class="step">
+
+                                <div class="number">02</div>
+
+                                <div class="step-content">
+
+                                    <h3>Goform Process</h3>
+
+                                    <p>
+                                        Akses endpoint pemeriksaan kartu.
+                                    </p>
+
+                                    <button onclick="openStep(2)">
+                                        Buka Endpoint
+                                        <i class="fas fa-arrow-up-right-from-square"></i>
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- STEP 03 -->
+                            <div class="step">
+
+                                <div class="number">03</div>
+
+                                <div class="step-content">
+
+                                    <h3>Device Information</h3>
+
+                                    <p>
+                                        Periksa konfigurasi perangkat.
+                                    </p>
+
+                                    <button onclick="openStep(3)">
+                                        Buka Endpoint
+                                        <i class="fas fa-arrow-up-right-from-square"></i>
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- STEP 04 -->
+                            <div class="step">
+
+                                <div class="number">04</div>
+
+                                <div class="step-content">
+
+                                    <h3>Network Information</h3>
+
+                                    <p>
+                                        Periksa konfigurasi jaringan.
+                                    </p>
+
+                                    <button onclick="openStep(4)">
+                                        Buka Endpoint
+                                        <i class="fas fa-arrow-up-right-from-square"></i>
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CARD 2 -->
+                    <div class="guide-card">
+
+                        <div class="guide-card-header">
+
+                            <div class="guide-card-icon">
+                                <i class="fas fa-gears"></i>
+                            </div>
+
+                            <div>
+                                <h3>Device Management</h3>
+                                <p>Pengelolaan perangkat modem</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="steps">
+
+                            <!-- STEP 05 -->
+                            <div class="step">
+
+                                <div class="number">05</div>
+
+                                <div class="step-content">
+
+                                    <h3>Reboot Device</h3>
+
+                                    <p>
+                                        Restart modem setelah pemeriksaan.
+                                    </p>
+
+                                    <button onclick="openStep(5)">
+                                        Reboot Modem
+                                        <i class="fas fa-power-off"></i>
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- STEP 06 -->
+                            <div class="step">
+
+                                <div class="number">06</div>
+
+                                <div class="step-content">
+
+                                    <h3>Device Identity</h3>
+
+                                    <p>
+                                        Periksa informasi identitas perangkat
+                                        melalui halaman administrasi.
+                                    </p>
+
+<button onclick="openIdentityPopup()">
+    Input Device Identity
+    <i class="fas fa-arrow-up-right-from-square"></i>
+</button>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- STEP 07 -->
+                            <div class="step">
+
+                                <div class="number">07</div>
+
+                                <div class="step-content">
+
+                                    <h3>Reboot Device</h3>
+
+                                    <p>
+                                        Restart modem untuk menerapkan
+                                        konfigurasi terbaru.
+                                    </p>
+
+                                    <button onclick="openStep(5)">
+                                        Reboot Modem
+                                        <i class="fas fa-power-off"></i>
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+        </main>
+
+
+        <!-- FOOTER -->
+        <footer>
+
+            <p>RABBIT TOOLS &copy; 2026</p>
+
+            <small>Modem Management Utility</small>
+
+        </footer>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
 
 </body>
 </html>
