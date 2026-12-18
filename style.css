@@ -1,4 +1,3 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
@@ -570,4 +569,592 @@ footer small {
     .welcome h1 {
         font-size: 21px;
     }
+}
+
+/* POPUP INFORMASI */
+
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 15, 35, 0.82);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    z-index: 99999;
+}
+
+.popup-box {
+    width: 100%;
+    max-width: 430px;
+
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 28px 24px;
+
+    text-align: center;
+
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+
+    animation: popupShow 0.35s ease;
+}
+
+.popup-icon {
+    width: 65px;
+    height: 65px;
+
+    margin: 0 auto 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #eaf2ff;
+    color: #2563eb;
+
+    border-radius: 50%;
+    font-size: 28px;
+}
+
+.popup-box h2 {
+    color: #102b55;
+    font-size: 20px;
+    margin-bottom: 22px;
+}
+
+.popup-content {
+    text-align: left;
+}
+
+.popup-success {
+    color: #16865d;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.popup-firmware {
+    background: #f1f5fb;
+    border: 1px solid #dce5f2;
+    border-radius: 10px;
+
+    padding: 12px;
+
+    color: #102b55;
+    font-size: 12px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+}
+
+.popup-device {
+    color: #52627a;
+    font-size: 14px;
+    margin: 14px 0 20px;
+}
+
+.popup-device strong {
+    color: #102b55;
+}
+
+.popup-warning {
+    background: #fff8e8;
+    border: 1px solid #f5d58a;
+    border-radius: 12px;
+
+    padding: 15px;
+}
+
+.popup-warning h3 {
+    color: #b7790b;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.popup-warning ul {
+    padding-left: 18px;
+    margin: 0;
+}
+
+.popup-warning li {
+    color: #795719;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.popup-button {
+    width: 100%;
+    margin-top: 22px;
+
+    padding: 14px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #102b55;
+    color: white;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.popup-button:hover {
+    background: #1d4b85;
+    transform: translateY(-2px);
+}
+
+@keyframes popupShow {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 480px) {
+    .popup-box {
+        padding: 24px 19px;
+    }
+
+    .popup-box h2 {
+        font-size: 18px;
+    }
+}
+
+/* =========================================================
+   PENYESUAIAN LAYOUT ACTIVATION GUIDE
+   Kode CSS lama tetap dipertahankan.
+   ========================================================= */
+
+/* Dua kartu panduan */
+
+.guide-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    align-items: stretch;
+}
+
+.guide-card {
+    min-width: 0;
+    padding: 18px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(16, 40, 75, 0.045);
+}
+
+.guide-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.guide-card-icon {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    display: grid;
+    place-items: center;
+    color: var(--primary);
+    background: #edf3ff;
+    border-radius: 12px;
+    font-size: 17px;
+}
+
+.guide-card-header h3 {
+    color: var(--dark);
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.guide-card-header p {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* Penyesuaian .steps lama di dalam kartu */
+
+.guide-card .steps {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+.guide-card .step {
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.guide-card .step:last-child {
+    border-bottom: 0;
+    padding-bottom: 2px;
+}
+
+.guide-card .number {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    border-radius: 9px;
+    font-size: 10px;
+}
+
+.guide-card .step-content {
+    min-width: 0;
+}
+
+.guide-card .step-content h3 {
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.guide-card .step-content p {
+    font-size: 10px;
+    line-height: 1.65;
+    margin-bottom: 7px;
+}
+
+.guide-card .step-content button {
+    font-size: 10px;
+}
+
+/* Popup agar tidak terpotong di layar kecil */
+
+.popup-overlay {
+    overflow-y: auto;
+    align-items: center;
+}
+
+.popup-box {
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+}
+
+/* Tablet dan HP */
+
+@media (max-width: 700px) {
+
+    .guide-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .guide-card {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .popup-overlay {
+        align-items: flex-start;
+        padding: 14px;
+    }
+
+    .popup-box {
+        max-height: calc(100vh - 28px);
+        margin: auto 0;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .guide-card {
+        padding: 13px;
+    }
+
+    .guide-card .step {
+        gap: 9px;
+    }
+}
+
+/* =========================================
+   COLORFUL ACTIVATION GUIDE
+========================================= */
+
+/* Susunan kartu */
+.guide-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+/* Card pertama */
+.guide-card:nth-child(1) {
+    border: 1px solid #dbeafe;
+    border-top: 4px solid #2563eb;
+    background: linear-gradient(180deg, #f8fbff, #ffffff 35%);
+}
+
+/* Card kedua */
+.guide-card:nth-child(2) {
+    border: 1px solid #ede9fe;
+    border-top: 4px solid #8b5cf6;
+    background: linear-gradient(180deg, #fcfaff, #ffffff 35%);
+}
+
+/* Header card pertama */
+.guide-card:nth-child(1) .guide-card-icon {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+/* Header card kedua */
+.guide-card:nth-child(2) .guide-card-icon {
+    background: #ede9fe;
+    color: #8b5cf6;
+}
+
+/* Judul card */
+.guide-card-header h3 {
+    font-size: 14px;
+    font-weight: 800;
+}
+
+/* Garis pemisah setiap langkah */
+.guide-card .step {
+    border-bottom: 1px solid #edf0f5;
+    transition: all .25s ease;
+    border-radius: 8px;
+    padding: 14px 8px;
+}
+
+/* Efek hover */
+.guide-card .step:hover {
+    background: #f8fafc;
+    transform: translateX(3px);
+}
+
+/* =========================================
+   WARNA NOMOR SETIAP STEP
+========================================= */
+
+/* STEP 01 - BLUE */
+.guide-card .step:nth-child(1) .number {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+/* STEP 02 - GREEN */
+.guide-card .step:nth-child(2) .number {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+/* STEP 03 - PURPLE */
+.guide-card .step:nth-child(3) .number {
+    background: #ede9fe;
+    color: #7c3aed;
+}
+
+/* STEP 04 - ORANGE */
+.guide-card .step:nth-child(4) .number {
+    background: #ffedd5;
+    color: #ea580c;
+}
+
+/* STEP 05 - RED */
+.guide-card:nth-child(2) .step:nth-child(1) .number {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* STEP 06 - CYAN */
+.guide-card:nth-child(2) .step:nth-child(2) .number {
+    background: #cffafe;
+    color: #0891b2;
+}
+
+/* STEP 07 - PINK */
+.guide-card:nth-child(2) .step:nth-child(3) .number {
+    background: #fce7f3;
+    color: #db2777;
+}
+
+/* Tombol setiap langkah */
+.guide-card .step-content button {
+    font-weight: 800;
+    transition: all .2s ease;
+}
+
+.guide-card:nth-child(1) .step-content button {
+    color: #2563eb;
+}
+
+.guide-card:nth-child(2) .step-content button {
+    color: #8b5cf6;
+}
+
+.guide-card .step-content button:hover {
+    opacity: .75;
+    transform: translateX(4px);
+}
+
+/* Efek card */
+.guide-card {
+    transition: transform .25s ease, box-shadow .25s ease;
+    border-radius: 16px;
+}
+
+.guide-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(30, 64, 175, .09);
+}
+
+/* Responsif */
+@media (max-width: 700px) {
+    .guide-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .guide-card {
+        padding: 14px;
+    }
+
+    .guide-card .step {
+        gap: 10px;
+        padding: 13px 5px;
+    }
+}
+/* NAVBAR FIXED BOTTOM */
+.navbar {
+    position: fixed;
+    bottom: 0;
+    top: auto;
+    left: 0;
+    width: 100%;
+    z-index: 9999;
+
+    background: #ffffff;
+    border-top: 1px solid #e8edf4;
+    box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* AGAR KONTEN TIDAK TERTUTUP NAVBAR */
+body {
+    padding-bottom: 85px;
+}
+
+/* TAMPILAN NAVBAR */
+.navbar ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin: 0;
+    padding: 12px 15px;
+    list-style: none;
+}
+
+/* RESPONSIVE MOBILE */
+@media (max-width: 600px) {
+    .navbar {
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .navbar ul {
+        justify-content: space-around;
+        gap: 10px;
+    }
+}
+/* FOOTER FIXED DI BAWAH LAYAR */
+footer {
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 50% !important;
+    transform: translateX(-50%);
+
+    width: 100%;
+    max-width: 850px;
+
+    padding: 15px 20px !important;
+    background: #ffffff;
+    border-top: 1px solid #e8edf4;
+
+    text-align: center;
+    z-index: 9999;
+
+    box-shadow: 0 -3px 15px rgba(0, 0, 0, 0.06);
+}
+
+/* MEMBERI RUANG AGAR KONTEN TIDAK TERTUTUP FOOTER */
+body {
+    padding-bottom: 85px !important;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    footer {
+        padding: 13px 15px !important;
+    }
+}
+/* DEVICE IDENTITY FORM */
+.identity-field {
+    margin-bottom: 18px;
+    text-align: left;
+}
+
+.identity-field label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #293b59;
+}
+
+.identity-field input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #dce4ef;
+    border-radius: 10px;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    background: #f8faff;
+    color: #101828;
+}
+
+.identity-field input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.identity-error {
+    color: #dc3545;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.identity-cancel {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: 1px solid #e8edf4;
+    border-radius: 10px;
+    background: #f4f7fb;
+    color: #64748b;
+    font-weight: 700;
 }
