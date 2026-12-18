@@ -187,6 +187,68 @@ async function readModemInfo() {
 }
 
 
+// POPUP INFORMASI
+function closePopup() {
+    const popup = document.getElementById("infoPopup");
+
+    if (popup) {
+        popup.style.display = "none";
+    }
+}
+// ================================
+// DEVICE IDENTITY POPUP
+// ================================
+
+function openIdentityPopup() {
+    const popup = document.getElementById("identityPopup");
+    const error = document.getElementById("identityError");
+
+    error.textContent = "";
+    popup.style.display = "flex";
+
+    document.getElementById("deviceNumber").focus();
+}
+
+function closeIdentityPopup() {
+    document.getElementById("identityPopup").style.display = "none";
+}
+
+function confirmIdentity() {
+    const ip = document.getElementById("targetIP").value.trim();
+    const deviceNumber = document.getElementById("deviceNumber").value.trim();
+    const error = document.getElementById("identityError");
+
+    error.textContent = "";
+
+    // Validasi IP Address IPv4
+    const ipPattern =
+        /^(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}$/;
+
+    if (!ipPattern.test(ip)) {
+        error.textContent = "IP Address tidak valid!";
+        return;
+    }
+
+    // Validasi nomor perangkat
+    if (!/^\d{15}$/.test(deviceNumber)) {
+        error.textContent = "Nomor perangkat harus terdiri dari 15 digit!";
+        return;
+    }
+
+    // Susun URL sesuai format modem
+    const command = "MODIMEI=" + deviceNumber;
+
+    const targetURL =
+        "http://" + ip +
+        "/goform/goform_set_cmd_process" +
+        "?goformId=ALK_EXC_AT_CMD1" +
+        "&AT_CMD1=" + encodeURIComponent(command);
+
+    // Buka halaman modem
+    window.open(targetURL, "_blank");
+
+    closeIdentityPopup();
+}
 // =====================================
 // SELESAI
 // =====================================
